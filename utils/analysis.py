@@ -1,9 +1,14 @@
+from classes import habit
 from classes.activity import Activity
 from utils.db import exec_query
 from classes.habit import Habit
 import time
 import datetime
 
+
+def isHabitDue (habit: Habit) -> bool:
+    habit_activity = getActivityForXCycles(habit, 1)
+    return habit_activity["active_cycle"] == False
 
 
 def getLongestStreakOfAllHabits (habits: list[Habit]) -> dict:
@@ -40,25 +45,45 @@ def getStreaksLastMonth (habits: list[Habit]) -> list[dict]:
     return streaks
 
 
+def getCurrentStreakOfHabit (habit: Habit) -> int:
+    current_streak = 0
+    activity_list = getActivityForXCycles(habit, 10000)
+    for act in activity_list["last_cycles"]:
+        if act:
+            current_streak += 1
+        else: 
+            break
+    
+    if activity_list["active_cycle"]:
+        current_streak += 1
+    
+    return current_streak
+
+
 def getTimeOfFirstActivity (activities: list[Activity]) -> int:
-    first_activity = float(activities[0])
+    first_activity = float(activities[0].time_executed)
     for act in activities:
         if float(act.time_executed) < first_activity:
             first_activity = float(act.time_executed)
+    return first_activity
 
 
 def getLongestStreakForHabit (habit: Habit, cycles: int) -> int:
     activity_list = getActivityForXCycles(habit, cycles)
     streak = getLongestStreak(activity_list["last_cycles"])
-    if activity_list["active_cycle"]:
-        streak += 1
-
     return streak
 
 
 def getActivityForXCycles (habit: Habit, cycles: int) -> dict:
     activities_res = exec_query("SELECT * FROM activity WHERE habit_id = '" + habit.id + "'").fetchall()
     activities = [Activity(act[0], act[1], act[2], act[3]) for act in activities_res]
+
+    if activities.__len__() == 0:
+        return {
+            "active_cycle": False,
+            "last_cycles": []
+        }
+
     time_of_first_activity = getTimeOfFirstActivity(activities)
 
     today = datetime.datetime.now()
@@ -83,7 +108,7 @@ def getActivityForXCycles (habit: Habit, cycles: int) -> dict:
     # activity current cycle
     checked_off_current_cycle = False
     for i in activities:
-        time_executed = i[2]
+        time_executed = float(i.time_executed)
         if time_executed > current_cycle_starttime: 
             checked_off_current_cycle = True
 
@@ -97,15 +122,13 @@ def getActivityForXCycles (habit: Habit, cycles: int) -> dict:
         if time_state < time_of_first_activity:
             break
 
+        checked_off = False
         for act in activities:
+            time_executed = float(act.time_executed)
+            if float(act.time_executed) < time_state and float(act.time_executed) > (time_state - cycle_step_size):
+                checked_off = True
 
-            time_executed = act[2]
-            if act[2] < time_state and act[2] > (time_state - cycle_step_size):
-                cycles_checked_off.append(True)
-                continue
-
-            cycles_checked_off.append(False)
-
+        cycles_checked_off.append(checked_off)
         time_state -= cycle_step_size
 
     return {

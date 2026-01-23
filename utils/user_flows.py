@@ -29,3 +29,16 @@ def constructCreateActivityForm () -> questionary.Form:
         notes = questionary.text("Anything you want to save as a note?")
     )
     return create_activity_form
+
+def constructHabitAnalysisForm () -> questionary.Form:
+    get_analytics_form = questionary.form(
+        analysis_type = questionary.select("What do you wanna know?", [
+            "Current streak for each of my habits", 
+            "Longest streak of all my habits",
+            "Stats of one habit",
+            "Last 30 days performance",
+            "Habits due"
+        ])
+        # habit = questionary.select("Which habit do you want to analyze?", [hb.name for hb in listHabits()])
+    )
+    return get_analytics_form

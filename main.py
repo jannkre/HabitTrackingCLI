@@ -3,8 +3,9 @@ from uuid import uuid4
 import questionary
 from classes.activity import Activity
 from classes.habit import Habit, getHabitByName, listHabits, listHabitsByPeriodicity
+from utils.analysis import getCurrentStreakOfHabit, getLongestStreakForHabit, getLongestStreakOfAllHabits, getStreaksLastMonth, isHabitDue
 from utils.constants import possible_periodicity_values
-from utils.user_flows import intent_recognition_form, constructCreateActivityForm, constructManageHabitsForm, create_habit_form
+from utils.user_flows import constructHabitAnalysisForm, intent_recognition_form, constructCreateActivityForm, constructManageHabitsForm, create_habit_form
 
 
 
@@ -25,7 +26,7 @@ from utils.user_flows import intent_recognition_form, constructCreateActivityFor
 
 
 def manageQuestioning () -> None:
-    print("\n\n")
+    print("\nThis is your personal habit tracker!\n\n")
 
     while True:
 
@@ -105,7 +106,43 @@ def manageQuestioning () -> None:
             print("\n\nYour activity has been created! Go to analysis for seeing your streak and furhter stats.")
  
         elif resp["intent"] == "Analyse my activity (incl. streak)":
-            print("analyse")
+            resp = constructHabitAnalysisForm().ask()
+
+            match resp["analysis_type"]:
+                case "Stats of one habit":
+                    habit_resp = questionary.select("For which habit do you want to have your stats?", [hb.name for hb in listHabits()]).ask()
+                    habit = getHabitByName(habit_resp)
+
+                    if isHabitDue(habit):
+                        print("\nIs due: Yes")
+                    else:
+                        print("\nIs due: No")
+                    print("Current streak: " + str(getCurrentStreakOfHabit(habit)))
+                    print("Longest streak last 30 days: " + str(getStreaksLastMonth([habit])[0]["streak"]))
+                    print("Longest streak all time: " + str(getLongestStreakForHabit(habit, 1000)))
+                    
+                case "Current streak for each of my habits":
+                    print("\nHere are your current streaks:\n")
+                    for habit in listHabits():
+                        print(habit.name + ": " + str(getCurrentStreakOfHabit(habit)))
+                
+                case "Longest streak of all my habits":
+                    print("\n Here is your longest streak of all habits: \n")
+                    strk = getLongestStreakOfAllHabits(listHabits())
+                    print(strk["habit"].name + " (" + strk["habit"].periodicity + "): " + str(strk["longest_streak"]))
+                
+                case "Last 30 days performance":
+                    streaks = getStreaksLastMonth(listHabits())
+                    print("\nHere is your longest streak for the last month for each of your habits: \n")
+                    for strk in streaks:
+                        print(strk["habit"].name + " (" + strk["habit"].periodicity + "): " + str(strk["streak"]))
+
+                case "Habits due":
+                    for habit in listHabits():
+                        if isHabitDue(habit):
+                            print(habit.name + ": Due")
+                        else:
+                            print(habit.name + ": Done!")
 
         print("\n")
 
