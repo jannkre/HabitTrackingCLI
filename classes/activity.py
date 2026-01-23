@@ -24,9 +24,3 @@ class Activity:
     def create (self) -> None:
         exec_write_query("INSERT INTO activity (id, habit_id, time_executed, notes) VALUES ('" + self.id + "', '" + self.habit_id + "', '" + self.time_executed + "', '" + self.notes + "')")
         return
-
-    # def update (self) -> None:
-    #     return
-
-    # def delete (self) -> None:
-    #     return

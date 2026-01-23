@@ -30,6 +30,7 @@ def constructCreateActivityForm () -> questionary.Form:
     )
     return create_activity_form
 
+# FORM TO SELECT ANALYTICS TASK
 def constructHabitAnalysisForm () -> questionary.Form:
     get_analytics_form = questionary.form(
         analysis_type = questionary.select("What do you wanna know?", [
@@ -39,6 +40,5 @@ def constructHabitAnalysisForm () -> questionary.Form:
             "Last 30 days performance",
             "Habits due"
         ])
-        # habit = questionary.select("Which habit do you want to analyze?", [hb.name for hb in listHabits()])
     )
     return get_analytics_form

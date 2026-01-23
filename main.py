@@ -2,26 +2,11 @@ from time import time
 from uuid import uuid4
 import questionary
 from classes.activity import Activity
-from classes.habit import Habit, getHabitByName, listHabits, listHabitsByPeriodicity
+from classes.habit import Habit
+from utils.habit_fetcher import getHabitByName, listHabits, listHabitsByPeriodicity
 from utils.analysis import getCurrentStreakOfHabit, getLongestStreakForHabit, getLongestStreakOfAllHabits, getStreaksLastMonth, isHabitDue
 from utils.constants import possible_periodicity_values
 from utils.user_flows import constructHabitAnalysisForm, intent_recognition_form, constructCreateActivityForm, constructManageHabitsForm, create_habit_form
-
-
-
-# o A user can define multiple habits in the application. A habit has a task specification and a periodicity.
-# o A task can be completed, i.e., “checked-off”, by a user at any point in time.
-
-# o Each task needs to be checked-off at least once during the period the user defined for the respective habit. If a user misses to complete a habit during the specified period, the user is said to break the habit.
-# o If a user manages to complete the task of a habit x consecutive periods in a row, I.e., without breaking the habit, we say that the user established a streak of x periods. For instance, if a user wants to work out every day and does so for two full weeks, they establish a 14-day streak of working out.
-# o The habits users enter in the app are not only stored but can also be analysed. Users want answers to several questions like: 
-# What's the list of my current daily habits? 
-
-
-# what’s my longest habit streak? -> utils.analysis.getLongestStreakOfAllHabits
-# With which habits did I struggle most last month? -> utils.analysis.getStreaksLastMonth
-# - return the longest run streak of all defined habits, -> utils.analysis.getLongestStreakOfAllHabits
-# - and return the longest run streak for a given habit. -> utils.analysis.getLongestStreakForHabit
 
 
 
@@ -32,6 +17,7 @@ def manageQuestioning () -> None:
 
         resp = intent_recognition_form.ask()
 
+        # MANAGE EXISTING HABITS FLOW #
         if resp["intent"] == "Manage my habits":
             resp = constructManageHabitsForm().ask()
             habit = getHabitByName(resp["habit"])
@@ -57,6 +43,7 @@ def manageQuestioning () -> None:
                     print("\n\nThe periodicity of your habit has been successfully changed.\n\n")
 
 
+        # CREATE A NEW HABIT FLOW #
         elif resp["intent"] == "Create a habit":
             resp = create_habit_form.ask()
             habit = Habit(
@@ -69,6 +56,8 @@ def manageQuestioning () -> None:
             habit.create()
             print("\n\nYour habit has been succesfully created.\n\n")
 
+
+        # LIST HABITS FLOW #
         elif resp["intent"] == "List my habits":
             print("\n")
             periodicity_selection = questionary.select("Which habits do you want to see?", ["All", "All daily habits", "All weekly habits", "All monthly habits"]).ask()
@@ -93,6 +82,8 @@ def manageQuestioning () -> None:
             
             print("\n")
 
+
+        # TRACK ACTIVITY FLOW #
         elif resp["intent"] == "Check off a task":
             resp = constructCreateActivityForm().ask()
             habit = getHabitByName(resp["habit"])
@@ -105,6 +96,8 @@ def manageQuestioning () -> None:
             activity.create()
             print("\n\nYour activity has been created! Go to analysis for seeing your streak and furhter stats.")
  
+
+        # ANALYTICS FLOW #
         elif resp["intent"] == "Analyse my activity (incl. streak)":
             resp = constructHabitAnalysisForm().ask()
 

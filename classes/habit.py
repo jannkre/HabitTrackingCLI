@@ -64,5 +64,6 @@ def listHabits () -> list[Habit]:
 
 def listHabitsByPeriodicity (periodicity: str) -> list[Habit]:
     """ """
+    
     q_results = exec_query("SELECT * FROM habits WHERE periodicity = '" + periodicity + "'")
     return [Habit(id=i[0], name=i[1], periodicity=i[2]) for i in q_results.fetchall()]

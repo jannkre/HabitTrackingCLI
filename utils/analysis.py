@@ -1,4 +1,3 @@
-from classes import habit
 from classes.activity import Activity
 from utils.db import exec_query
 from classes.habit import Habit
