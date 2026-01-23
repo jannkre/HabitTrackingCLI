@@ -3,7 +3,7 @@ from classes.habit import Habit
 
 
 def getHabitByName (query: str) -> Habit:
-    """ another whatever function """ 
+    """ Retrieve all habits in the database by a given name """ 
 
     id, name, periodicity, created_at = exec_query("SELECT * FROM habits WHERE name = '" + query + "'").fetchone()
     return Habit(id, name, periodicity, created_at)
@@ -11,7 +11,7 @@ def getHabitByName (query: str) -> Habit:
 
 
 def listHabits () -> list[Habit]:
-    """ this function is for whatever """
+    """ Retrieve all habits in the database by a given name """
 
     q_results = exec_query("SELECT * FROM habits")
     habits = []
@@ -23,7 +23,7 @@ def listHabits () -> list[Habit]:
 
 
 def listHabitsByPeriodicity (periodicity: str) -> list[Habit]:
-    """ """
+    """ Retrieve all habits by a periodicity """
     
     q_results = exec_query("SELECT * FROM habits WHERE periodicity = '" + periodicity + "'")
     return [Habit(id=i[0], name=i[1], periodicity=i[2]) for i in q_results.fetchall()]

@@ -13,8 +13,7 @@ base_timestamp = datetime.now().timestamp()
 con.execute("""INSERT INTO habits VALUES 
     ('id1', 'working out', 'Every day', '1769089130.034772'),
     ('id2', 'doing the dishes', 'Every day', '1769089130.034772'),
-    ('id3', 'washing myself', 'Every week', '1769089130.034772'),
-    ('id4', 'rubbing my belly', 'Every month', '1769089130.034772')
+    ('id3', 'washing myself', 'Every week', '1769089130.034772')
 """)
 
 # SAMPLE VALUES - Activity data for past 4 weeks

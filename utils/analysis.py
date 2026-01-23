@@ -6,11 +6,15 @@ import datetime
 
 
 def isHabitDue (habit: Habit) -> bool:
+    """ Returns a boolean giving the information if a given habit is done in the currently active cycle """
+
     habit_activity = getActivityForXCycles(habit, 1)
     return habit_activity["active_cycle"] == False
 
 
 def getLongestStreakOfAllHabits (habits: list[Habit]) -> dict:
+    """ Returns the habit with the longest streak and the habit itself. It considers the entire history of activity """
+
     habit_longest_streak = None
     longest_streak = 0
 
@@ -27,6 +31,12 @@ def getLongestStreakOfAllHabits (habits: list[Habit]) -> dict:
 
 
 def getStreaksLastMonth (habits: list[Habit]) -> list[dict]:
+    """ 
+        Returns a list with each habit and its streak of the previous month
+        For weekly habits it only considers the last 4 weeks. For daily habits it considers the last 30 days
+        Its currently not accounting the active cycle (e.g. current day or week)
+    """
+
     streaks = []
 
     for habit in habits:
@@ -45,6 +55,8 @@ def getStreaksLastMonth (habits: list[Habit]) -> list[dict]:
 
 
 def getCurrentStreakOfHabit (habit: Habit) -> int:
+    """ Returns the current length of the streak """
+
     current_streak = 0
     activity_list = getActivityForXCycles(habit, 10000)
     for act in activity_list["last_cycles"]:
@@ -60,6 +72,8 @@ def getCurrentStreakOfHabit (habit: Habit) -> int:
 
 
 def getTimeOfFirstActivity (activities: list[Activity]) -> int:
+    """ Helper functionality to get the last activity and therefor the point in time to stop the comparison """
+
     first_activity = float(activities[0].time_executed)
     for act in activities:
         if float(act.time_executed) < first_activity:
@@ -68,12 +82,16 @@ def getTimeOfFirstActivity (activities: list[Activity]) -> int:
 
 
 def getLongestStreakForHabit (habit: Habit, cycles: int) -> int:
+    """ Analyses for the longest streak in the activtiy history. Its not accounting the current cycle (e.g. current day or week) and only checks in histroical data """
+
     activity_list = getActivityForXCycles(habit, cycles)
     streak = getLongestStreak(activity_list["last_cycles"])
     return streak
 
 
 def getActivityForXCycles (habit: Habit, cycles: int) -> dict:
+    """ Calculates the timespan for each cycle (e.g. monday to friday for weekly for the last X weeks (cycles)) and checks if an activity can be found in the array of activities being created in between this timespan """
+
     activities_res = exec_query("SELECT * FROM activity WHERE habit_id = '" + habit.id + "'").fetchall()
     activities = [Activity(act[0], act[1], act[2], act[3]) for act in activities_res]
 
@@ -136,7 +154,10 @@ def getActivityForXCycles (habit: Habit, cycles: int) -> dict:
     }
 
 
+
 def getLongestStreak (cycles_checked_off: list[bool]) -> int:
+    """ Based on the array with checked/not-checked entries for each cycle, analyses the longest streak in the array """
+
     longest_streak = 0
     current_streak_count = 0
 

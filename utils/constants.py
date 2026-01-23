@@ -1,1 +1,1 @@
-possible_periodicity_values = ["Every day", "Every week", "Every month"]
+possible_periodicity_values = ["Every day", "Every week"]
