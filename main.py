@@ -11,8 +11,9 @@ from utils.user_flows import constructHabitAnalysisForm, intent_recognition_form
 
 
 def manageQuestioning () -> None:
-    print("\nThis is your personal habit tracker!\n")
-    print("This is the status of your habits:")
+    print("\n*** This is your personal habit tracker! ***\n")
+
+    print("This is the status of your habits:\n")
 
     for habit in listHabits():
         init_text = habit.name + " - Periodicity: " + habit.periodicity + " - Current streak: " + str(getCurrentStreakOfHabit(habit)) + " - Is due: "
@@ -21,7 +22,7 @@ def manageQuestioning () -> None:
         else: 
             print(init_text + "No")
         
-    print("\n")
+    print("\n\nPress Control + C to navigate back or exit the tool.\n")
 
 
     while True:
@@ -74,7 +75,7 @@ def manageQuestioning () -> None:
             # LIST HABITS FLOW #
             elif resp["intent"] == "List my habits":
                 print("\n")
-                periodicity_selection = questionary.select("Which habits do you want to see?", ["All", "All daily habits", "All weekly habits", "All monthly habits"]).ask()
+                periodicity_selection = questionary.select("Which habits do you want to see?", ["All", "All daily habits", "All weekly habits"]).ask()
 
                 match periodicity_selection:
 

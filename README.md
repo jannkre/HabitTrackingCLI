@@ -13,14 +13,15 @@ All information is stored on a local _sqlite3_ database. For the CLI functionali
 ## Installation
 ***
 
-Install all necessary packages with:
+Install all necessary packages and create the local database with:
 ```
 pip install -r requirements.txt
+python setup.py
 ```
 
 You can either start your instance without any sample data or you execute the command below to preload the database with sample data (4 weeks of activity data and 5 different habits)
 ```
-python setup.py
+python tests/preload_data.py
 ```
 
 ## Usage
