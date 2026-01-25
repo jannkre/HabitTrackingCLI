@@ -33,5 +33,17 @@ python main.py
 
 Using the main.py file, opens a CLI questionaire workflow to manage all given functionality.
 
+## Examples
+
+
 ## Tests 
 ***
+```
+PYTHONPATH=. pytest
+```
+
+
+## Questions for feedback
+
+- Is questionairy fine? Or do I need to expose the actual program through single separate files/CLIs? If yes, is a combination fine?
+- In example

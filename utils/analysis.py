@@ -90,7 +90,7 @@ def getLongestStreakForHabit (habit: Habit, cycles: int) -> int:
 
 
 def getActivityForXCycles (habit: Habit, cycles: int) -> dict:
-    """ Calculates the timespan for each cycle (e.g. monday to friday for weekly for the last X weeks (cycles)) and checks if an activity can be found in the array of activities being created in between this timespan """
+    """ Calculates the timespan for each cycle (e.g. monday to sunday for weekly for the last X weeks (cycles)) and checks if an activity can be found in the array of activities being created in between this timespan """
 
     activities_res = exec_query("SELECT * FROM activity WHERE habit_id = '" + habit.id + "'").fetchall()
     activities = [Activity(act[0], act[1], act[2], act[3]) for act in activities_res]

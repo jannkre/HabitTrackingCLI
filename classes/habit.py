@@ -1,4 +1,3 @@
-from uuid import uuid4
 from utils.db import exec_query, exec_write_query
 
 

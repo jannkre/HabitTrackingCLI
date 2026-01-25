@@ -3,3 +3,5 @@ __pycache__
 __pycache__/*
 *.db
 data.db
+.vscode
+.pytest_cache

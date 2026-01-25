@@ -16,7 +16,7 @@ def manageQuestioning () -> None:
     print("This is the status of your habits:\n")
 
     for habit in listHabits():
-        init_text = habit.name + " - Periodicity: " + habit.periodicity + " - Current streak: " + str(getCurrentStreakOfHabit(habit)) + " - Is due: "
+        init_text = f"{habit.name} - Periodicity: {habit.periodicity} - Current streak: {str(getCurrentStreakOfHabit(habit))} - Is due: "
         if isHabitDue(habit):
             print(init_text + "Yes")
         else: 

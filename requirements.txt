@@ -1,2 +1,3 @@
 questionary
 pysqlite3
+pytest
